@@ -317,6 +317,10 @@ html.big .site-card{padding:18px}
 .hist-kpis.compact .val{font-size:16px}
 .hist-kpis.compact .delta{margin-top:2px;font-size:12px}
 .dash-note{font-size:11px;color:#888;margin:2px 0 4px}
+.dash-chart-title{font-size:12px;font-weight:700;color:#555;margin:10px 0 0;text-transform:uppercase;letter-spacing:.3px}
+.mbar{cursor:pointer}
+.mbar:focus{outline:none}
+.mbar:focus rect:nth-child(2),.mbar:hover rect:nth-child(2){stroke:#1a1a2e;stroke-width:1.5}
 .dash-toggle{background:none;border:0;font:inherit;font-size:16px;font-weight:700;color:inherit;cursor:pointer;padding:6px 0;min-height:40px;text-align:left}
 .dash-chev{color:#888;font-size:13px}
 .dash-mini{font-weight:500;font-size:13px;color:#666}
@@ -2309,10 +2313,6 @@ function entryOverview() {
   return { today, all, cur, prev, last: lastCollectedBySite(all) };
 }
 
-function dayLabelShort(d) {
-  return new Date(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-}
-
 function dashOpen() { try { return localStorage.getItem('3bb_dash') !== 'closed'; } catch (e) { return true; } }
 function toggleDash() { try { localStorage.setItem('3bb_dash', dashOpen() ? 'closed' : 'open'); } catch (e) {} render21DayTotals(); }
 
@@ -2325,21 +2325,24 @@ function render21DayTotals() {
   }
   const o = entryOverview();
   const tc = sumRows(o.cur), tp = sumRows(o.prev);
-  const days = dayBuckets(o.cur, o.today, 21);
-  const max = Math.max.apply(null, days.map(d => d.net).concat([1]));
-  const W = 360, H = 98, base = 72, top = 14, slot = W / 21, bw = 11;
+  // One overall net chart: the last 6 business months (tap a bar to see that month in History)
+  const nowKey = businessMonthKey(o.today);
+  const months = monthSeries(o.all, nowKey, 6);
+  const max = Math.max.apply(null, months.map(m => m.net).concat([1]));
+  const W = 360, H = 112, base = 80, top = 22, slot = W / 6, bw = 38;
   let bars = '';
-  days.forEach((d, i) => {
-    const h = Math.round((d.net / max) * (base - top));
+  months.forEach((m, i) => {
+    const h = m.net > 0 ? Math.max(3, Math.round((m.net / max) * (base - top))) : 0;
     const x = i * slot + (slot - bw) / 2;
-    const isToday = i === 20;
-    const nice = new Date(+d.date.slice(0, 4), +d.date.slice(5, 7) - 1, +d.date.slice(8, 10)).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
-    bars += d.net > 0
-      ? `<g><title>${esc(nice)}: ${esc(gbp(d.net))} net</title><rect x="${x}" y="${base - h}" width="${bw}" height="${h}" rx="2" fill="#f7b731" ${isToday ? 'stroke="#1a1a2e" stroke-width="1.5"' : ''}></rect>${d.net === max ? `<text x="${x + bw / 2}" y="${base - h - 4}" text-anchor="middle" font-size="10" font-weight="700" fill="#1a1a2e">${gbpShort(d.net)}</text>` : ''}</g>`
-      : `<rect x="${x}" y="${base - 2}" width="${bw}" height="2" rx="1" fill="#d9dce3"></rect>`;
+    const cur = m.key === nowKey;
+    bars += `<g class="mbar" role="button" tabindex="0" onclick="histGo('period','${m.key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();histGo('period','${m.key}')}" aria-label="${esc(monthLong(m.key))}: ${esc(gbp(m.net))} net${cur ? ' (month in progress)' : ''}. Open in History">
+      <rect x="${i * slot}" y="0" width="${slot}" height="${base + 20}" fill="transparent"></rect>
+      ${m.net > 0 ? `<rect x="${x}" y="${base - h}" width="${bw}" height="${h}" rx="3" fill="#f7b731" ${cur ? 'stroke="#1a1a2e" stroke-width="1.5" stroke-dasharray="4 2"' : ''}></rect>
+      <text x="${x + bw / 2}" y="${base - h - 5}" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a2e">${gbpShort(m.net)}</text>`
+        : `<rect x="${x}" y="${base - 2}" width="${bw}" height="2" rx="1" fill="#d9dce3"></rect>`}
+      <text x="${x + bw / 2}" y="${base + 16}" text-anchor="middle" font-size="11" fill="#555">${MONTH_ABBR[parseInt(m.key.slice(5, 7), 10) - 1]}${cur ? '*' : ''}</text>
+    </g>`;
   });
-  const lbl = (i, txt, anchor) => `<text x="${i * slot + slot / 2}" y="${base + 14}" text-anchor="${anchor || 'middle'}" font-size="10" fill="#666">${esc(txt)}</text>`;
-  const axis = lbl(0, dayLabelShort(days[0].date), 'start') + lbl(7, dayLabelShort(days[7].date)) + lbl(14, dayLabelShort(days[14].date)) + lbl(20, 'Today', 'end');
   const groups = groupRows(o.cur, 'siteKey', 'siteName');
   const sitesTable = groups.length ? `<div class="table-scroll" style="box-shadow:none;margin:8px 0 0"><table class="tbl"><thead><tr><th>Site</th><th class="num">Net</th><th class="num">Supplier</th><th class="num">Site</th><th class="num c-opt">MGD</th></tr></thead><tbody>${groups.map(g => `<tr><td>${esc(g.label)}</td><td class="ro">${gbp(g.net)}</td><td class="ro">${gbp(g.ss)}</td><td class="ro">${gbp(g.cl)}</td><td class="ro c-opt">${gbp(g.mgd)}</td></tr>`).join('')}
     <tr class="total"><td>Total</td><td class="ro">${gbp(tc.net)}</td><td class="ro">${gbp(tc.ss)}</td><td class="ro">${gbp(tc.cl)}</td><td class="ro c-opt">${gbp(tc.mgd)}</td></tr></tbody></table></div>` : '';
@@ -2354,13 +2357,13 @@ function render21DayTotals() {
       ${tile(gbp(tc.cl), 'Site share', dshort(tc.cl, tp.cl))}
       ${tile(gbp(tc.ss), 'Supplier share', dshort(tc.ss, tp.ss))}
     </div>${hasPrev ? '<div class="dash-note">▲▼ change vs the previous 21 days</div>' : ''}` : ''}
-    ${open ? `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Net takings per day for the last 21 days. Total ${esc(gbp(tc.net))} from ${tc.collections} collection${tc.collections === 1 ? '' : 's'}.">
+    ${open ? `<div class="dash-chart-title">Net by business month · last 6 months</div>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Net takings per business month for the last 6 months: ${esc(months.map(m => monthShort(m.key) + ' ' + gbp(m.net)).join(', '))}">
       <line x1="0" y1="${base}" x2="${W}" y2="${base}" stroke="#ccc"></line>
-      <line x1="${7 * slot}" y1="${top}" x2="${7 * slot}" y2="${base}" stroke="#eee" stroke-dasharray="3 3"></line>
-      <line x1="${14 * slot}" y1="${top}" x2="${14 * slot}" y2="${base}" stroke="#eee" stroke-dasharray="3 3"></line>
-      ${bars}${axis}
+      ${bars}
     </svg>
-    <details><summary>Breakdown by site (MGD, supplier, site share)</summary>${sitesTable}</details>` : ''}
+    <div class="dash-note" style="text-align:center">Tap a month to open it in History${months[5].net > 0 ? ' · * = month in progress' : ''}</div>
+    <details><summary>Last 21 days by site (MGD, supplier, site share)</summary>${sitesTable}</details>` : ''}
   </div>`;
 }
 
