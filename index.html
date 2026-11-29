@@ -2348,7 +2348,7 @@ function render21DayTotals() {
   const open = dashOpen();
   const dshort = (cur, prev) => { if (!hasPrev || !prev) return ''; const p = ((cur - prev) / prev) * 100; return Math.abs(p) < 0.5 ? '<div class="delta flat">▬ 0%</div>' : `<div class="delta ${p > 0 ? 'up' : 'down'}">${p > 0 ? '▲' : '▼'} ${Math.abs(p).toFixed(0)}%</div>`; };
   el.innerHTML = `<div class="dash">
-    <div class="dash-head"><button type="button" class="dash-toggle" aria-expanded="${open}" onclick="toggleDash()"><span class="dash-chev">${open ? '▾' : '▸'}</span> Last 21 days${open ? '' : ` <span class="dash-mini">· ${esc(gbp(tc.net))} net · ${tc.collections} collection${tc.collections === 1 ? '' : 's'}</span>`}</button>${open ? '<button type="button" class="link-btn" onclick="histGo(\'period\',\'21d\')">History →</button>' : ''}</div>
+    <div class="dash-head"><button type="button" class="dash-toggle" aria-expanded="${open}" onclick="toggleDash()"><span class="dash-chev">${open ? '▾' : '▸'}</span> Last 21 days${open ? '' : ` <span class="dash-mini">· ${esc(gbp(tc.net))} net · ${esc(gbp(tc.cl))} site · ${esc(gbp(tc.ss))} supplier</span>`}</button>${open ? '<button type="button" class="link-btn" onclick="histGo(\'period\',\'21d\')">History →</button>' : ''}</div>
     ${open ? `<div class="hist-kpis compact">
       ${tile(gbp(tc.net), 'Net', dshort(tc.net, tp.net))}
       ${tile(gbp(tc.cl), 'Site share', dshort(tc.cl, tp.cl))}
