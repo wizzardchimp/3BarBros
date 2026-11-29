@@ -2352,7 +2352,7 @@ function render21DayTotals() {
     ${open ? `<div class="hist-kpis compact">
       ${tile(gbp(tc.net), 'Net', dshort(tc.net, tp.net))}
       ${tile(gbp(tc.cl), 'Site share', dshort(tc.cl, tp.cl))}
-      ${tile(String(tc.collections), 'Collections', dshort(tc.collections, tp.collections))}
+      ${tile(gbp(tc.ss), 'Supplier share', dshort(tc.ss, tp.ss))}
     </div>${hasPrev ? '<div class="dash-note">▲▼ change vs the previous 21 days</div>' : ''}` : ''}
     ${open ? `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Net takings per day for the last 21 days. Total ${esc(gbp(tc.net))} from ${tc.collections} collection${tc.collections === 1 ? '' : 's'}.">
       <line x1="0" y1="${base}" x2="${W}" y2="${base}" stroke="#ccc"></line>
