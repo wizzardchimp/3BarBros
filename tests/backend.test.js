@@ -57,7 +57,7 @@ function makeEnv(opts = {}) {
     DriveApp: {
       getFoldersByName: n => ({ hasNext: () => !!driveFolders[n], next: () => driveFolders[n] }),
       createFolder: n => (driveFolders[n] = mkFolder(n)),
-      getFileById: () => ({ makeCopy: (name, folder) => { const f = { getName: () => name, getDateCreated: () => new Date(Date.now() + copies.length * 1000), trashed: false, setTrashed() { this.trashed = true; } }; folder.files.push(f); copies.push(f); return f; } })
+      getFileById: () => ({ makeCopy: (name, folder) => { const f = { getName: () => name, getDateCreated: ((t0) => () => new Date(t0))(Date.now() + copies.length * 1000), trashed: false, setTrashed() { this.trashed = true; } }; folder.files.push(f); copies.push(f); return f; } })
     }
   };
   vm.createContext(ctx); vm.runInContext(code, ctx);
