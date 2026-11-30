@@ -351,6 +351,7 @@ t('AUTH=off is an emergency switch; API_TOKEN and PINs are both required when bo
   const r = login(e, 'Sam', '1234', { token: 'secret' }); assert.strictEqual(r.success, true);
   assert.strictEqual(e.post(Object.assign(entry('O2'), { token: 'secret' })).needLogin, true);   // device ok, no sign-in
   assert.strictEqual(e.post(Object.assign(entry('O3'), { token: 'secret', authToken: r.token })).success, true);
+  assert.ok(!/authToken/.test(JSON.stringify(e.sheets.Data.rows)), 'sign-in token must never be saved with a collection');
 });
 
 // ================= backups =================

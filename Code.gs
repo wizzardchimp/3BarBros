@@ -1126,7 +1126,7 @@ function handlePost(body) {
 
   const rest = {};
   for (const k in body) {
-    if (k !== 'date' && k !== 'token' && k !== 'session' && k !== 'who' && k !== 'device') rest[k] = body[k];
+    if (k !== 'date' && k !== 'token' && k !== 'authToken' && k !== 'session' && k !== 'who' && k !== 'device') rest[k] = body[k];
   }
   rest.timestamp = ts;
   rest.id = id;
