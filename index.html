@@ -192,7 +192,7 @@ h3{font-size:14px;margin:0 0 8px}
 .stmt-foot{font-size:10px;color:#555}
 /* Dark mode: invert the page, then put pictures and the always-navy parts back the right way round */
 html.dark{filter:invert(.9) hue-rotate(180deg) brightness(1.06);background:#fff}   /* charcoal, never black; bright text keeps contrast high */
-html.dark img,html.dark video,html.dark .nav,html.dark .brand-bar,html.dark .login-overlay,html.dark .sd-table tr.sd-month td,html.dark .chip.active,html.dark .set-tab.active,html.dark .loc-header,html.dark .eb-submit,html.dark .btn-primary,html.dark .btn-danger,html.dark .btn-success,html.dark .saved-banner,html.dark .notice,html.dark .confirm-month,html.dark .badge.low,html.dark .conn-status,html.dark .cf-warn,html.dark .sc-bar i,html.dark .ss-bar i,html.dark .sd-btn{filter:invert(1) hue-rotate(180deg)}
+html.dark img,html.dark video,html.dark .nav,html.dark .brand-bar,html.dark .wz-head,html.dark .login-overlay,html.dark .sd-table tr.sd-month td,html.dark .chip.active,html.dark .set-tab.active,html.dark .loc-header,html.dark .eb-submit,html.dark .btn-primary,html.dark .btn-danger,html.dark .btn-success,html.dark .saved-banner,html.dark .notice,html.dark .confirm-month,html.dark .badge.low,html.dark .conn-status,html.dark .cf-warn,html.dark .sc-bar i,html.dark .ss-bar i,html.dark .sd-btn{filter:invert(1) hue-rotate(180deg)}
 html.dark .saved-banner .btn,html.dark .notice .btn{filter:none}
 html.dark .brand-bar img,html.dark .login-overlay img{filter:none}
 html.dark svg rect[fill="#f7b731"],html.dark svg circle[fill="#f7b731"]{filter:invert(1) hue-rotate(180deg)}
@@ -263,6 +263,58 @@ html.big .site-card{padding:18px}
 .undo-toast{position:fixed;left:12px;right:12px;bottom:14px;z-index:9000;display:none;align-items:center;gap:10px;background:#1a1a2e;color:#fff;border-radius:12px;padding:10px 14px;box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:520px;margin:0 auto;font-size:14px}
 .undo-toast span{flex:1}
 .undo-x{background:none;border:0;color:#fff;font-size:16px;cursor:pointer;min-width:32px;min-height:32px}
+.wz{position:fixed;inset:0;z-index:200;background:#f0f2f5;display:flex;flex-direction:column}
+.wz.hidden{display:none!important}
+.wz-head{display:flex;align-items:center;gap:10px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top));background:#1a1a2e;color:#fff}
+.wz-x,.wz-clear{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:10px;min-width:44px;min-height:44px;font-size:15px;font-weight:600;cursor:pointer;padding:0 12px}
+.wz-headtext{flex:1;min-width:0}
+.wz-site{font-weight:700;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wz-prog{font-size:12px;opacity:.8}
+.wz-dots{display:flex;gap:6px;justify-content:center;align-items:center;padding:9px 8px;background:#fff;border-bottom:1px solid #e8eaee}
+.wz-dots i{display:block;width:9px;height:9px;border-radius:50%;background:#d0d3da}
+.wz-dots i.done{background:#1a1a2e}
+.wz-dots i.on{background:#f7b731;width:26px;border-radius:5px}
+.wz-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px;width:100%;max-width:560px;margin:0 auto}
+.wz-step.hidden{display:none}
+.wz-title{font-size:32px;font-weight:800;line-height:1.1;margin:6px 0 2px}
+.wz-sub{color:#666;font-size:14px;margin-bottom:14px}
+.wz-field{display:block;margin:6px 0 10px}
+.wz-field input{width:100%;padding:12px 14px;border:2px solid #cfd3da;border-radius:14px;font-size:44px;font-weight:700;min-height:84px;text-align:right;font-variant-numeric:tabular-nums;background:#fff}
+.wz-field input:focus{border-color:#f7b731;outline:none}
+.wz-field input::-webkit-outer-spin-button,.wz-field input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.wz-field input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.wz-field.sm input{font-size:28px;min-height:62px}
+.wz-step .calc-chips{grid-template-columns:repeat(2,1fr);gap:8px;margin-top:16px}
+.wz-step .calc-chips.three{grid-template-columns:repeat(3,1fr)}
+.wz-step .cchip{padding:10px 12px;border-radius:12px}
+.wz-step .cchip span{font-size:11px}
+.wz-step .cchip b{font-size:22px}
+.wz-photo-actions{display:flex;flex-direction:column;gap:10px;margin:8px 0 14px}
+.wz-bigbtn{min-height:60px;font-size:17px}
+.wz-step .receipt-thumbs{gap:12px}
+.wz-step .receipt-thumb{width:92px;height:92px}
+.wz-foot{display:flex;gap:10px;align-items:center;padding:10px 14px;padding-bottom:calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e3e6ec;box-shadow:0 -6px 16px rgba(0,0,0,.08)}
+.wz-run{flex:1;display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.wz-run span{font-size:11px;color:#777;text-transform:uppercase;letter-spacing:.3px}
+.wz-run strong{font-size:18px;font-variant-numeric:tabular-nums}
+.wz-back{min-height:52px;padding:0 16px}
+.wz-next{min-height:52px;padding:0 26px;font-size:17px;white-space:nowrap}
+.wz-next[disabled]{opacity:.5}
+body.wz-lock{overflow:hidden}
+.sum-meta{font-size:15px;margin:2px 0}
+.sum-month{background:#fff8e6;border:1px solid #f7b73155;border-radius:10px;padding:8px 12px;font-size:13px;margin:8px 0 12px}
+.sum-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #e3e6ec}
+.sum-row b{font-size:17px}
+.sum-row small{display:block;color:#777;font-size:12px}
+.sum-vals{text-align:right;font-size:14px;font-variant-numeric:tabular-nums}
+.sum-vals b{display:block;font-size:17px}
+.sum-edit{background:none;border:1.5px solid #ccc;border-radius:16px;font:inherit;font-size:12px;font-weight:600;padding:6px 12px;min-height:36px;cursor:pointer;color:#333}
+.sum-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 8px}
+.sum-tile{background:#fff;border-radius:12px;padding:12px 10px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.sum-tile b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.sum-tile span{font-size:11px;color:#777;text-transform:uppercase}
+.sum-line{font-size:14px;color:#444;margin:6px 0}
+@media(min-width:700px){.wz{inset:3vh auto 3vh 50%;transform:translateX(-50%);width:620px;border-radius:18px;overflow:hidden;box-shadow:0 0 0 100vmax rgba(15,15,25,.55),0 24px 60px rgba(0,0,0,.5)}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .dash{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
 .dash-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
@@ -475,23 +527,33 @@ html.big .site-card{padding:18px}
   <div id="noticeBanners"></div>
   <div id="savedBanner"></div>
   <div id="totals21Container"></div>
-  <div class="entry-site-bar hidden" id="entrySiteBar">
-    <button type="button" class="btn btn-outline" onclick="backToSitePicker()" aria-label="Back to sites">← Sites</button>
-    <div class="site-title" id="entrySiteTitle"></div>
-    <button type="button" class="btn btn-outline btn-sm" onclick="resetForm()">Clear</button>
-  </div>
-  <div class="date-bar hidden" id="entryDateBar">
-    <div class="date-row">
-      <button type="button" class="chip" data-offset="0">Today</button>
-      <button type="button" class="chip" data-offset="1">Yesterday</button>
-      <input type="date" id="entryDate" aria-label="Collection date">
-    </div>
-    <div class="date-hint" id="dateHint"></div>
-    <span id="submitMsg" class="msg"></span>
-  </div>
   <div id="sitePickerPanel"></div>
-  <div id="entryFormPanel" class="hidden">
+</div>
+
+<!-- Guided collection flow: one full-screen step per machine, then photos, then a summary -->
+<div id="entryFormPanel" class="wz hidden" role="dialog" aria-modal="true" aria-label="Enter a collection">
+  <div class="wz-head">
+    <button type="button" class="wz-x" onclick="wzClose()" aria-label="Close and keep my figures">✕</button>
+    <div class="wz-headtext"><div class="wz-site" id="entrySiteTitle"></div><div class="wz-prog" id="wzProg"></div></div>
+    <button type="button" class="wz-clear" onclick="resetForm()">Clear</button>
+  </div>
+  <div class="wz-dots" id="wzDots" aria-hidden="true"></div>
+  <div class="wz-body" id="wzBody">
+    <div class="date-bar hidden" id="entryDateBar">
+      <div class="date-row">
+        <button type="button" class="chip" data-offset="0">Today</button>
+        <button type="button" class="chip" data-offset="1">Yesterday</button>
+        <input type="date" id="entryDate" aria-label="Collection date">
+      </div>
+      <div class="date-hint" id="dateHint"></div>
+      <span id="submitMsg" class="msg"></span>
+    </div>
     <div id="formContainer"></div>
+  </div>
+  <div class="wz-foot" id="wzFoot">
+    <div class="wz-run"><span>Net so far</span><strong id="wz_run">£0.00</strong></div>
+    <button type="button" class="btn btn-outline wz-back" id="wzBack" onclick="wzBack()">← Back</button>
+    <button type="button" class="btn btn-primary wz-next" id="wzNext" onclick="wzNext()">Next →</button>
   </div>
 </div>
 
@@ -623,6 +685,7 @@ html.big .site-card{padding:18px}
 </div>
 
 <input type="file" id="receiptFileInput" accept="image/*" capture="environment" multiple style="display:none">
+<input type="file" id="receiptLibInput" accept="image/*" multiple style="display:none">
 
 <div id="printArea" aria-hidden="true"></div>
 <script src="logic.js?v=2026-11-27.1"></script>
@@ -683,6 +746,13 @@ let pendingPhotos = {};
 let receiptTargetId = null;
 /** Entry currently shown in the confirm popup (for receipt indicator updates) */
 let confirmEntry = null;
+
+function openReceiptLibrary(locId) {
+  receiptTargetId = String(locId || '');
+  const input = document.getElementById('receiptLibInput');
+  if (input) input.value = '';
+  if (input) input.click();
+}
 
 function openReceiptPicker(locId) {
   receiptTargetId = String(locId || '');
@@ -1635,8 +1705,9 @@ async function undoLastSaved() {
 function selectEntrySite(siteId) {
   activeEntrySiteId = String(siteId || '');
   lastSaved = null;
+  wzSite = '';
   renderForm();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  wzShow(0, true);   // runs inside the tap, so the number keypad opens straight away
 }
 
 /** Set the collection date relative to today (0 = today, 1 = yesterday) and refresh. */
@@ -1690,7 +1761,7 @@ function restoreDraft() {
 }
 function clearDraft() { try { localStorage.removeItem(draftKey()); } catch (e) {} }
 
-function formInput() { updateFormCalcs(); saveDraft(); }
+function formInput() { updateFormCalcs(); saveDraft(); wzUpdateButtons(); }
 
 function lastCollectedText(last, today, limit) {
   if (!last) return { text: 'No collections yet', cls: '' };
@@ -1748,8 +1819,6 @@ function renderForm() {
   const dateEl = document.getElementById('entryDate');
   const picker = document.getElementById('sitePickerPanel');
   const formPanel = document.getElementById('entryFormPanel');
-  const siteBar = document.getElementById('entrySiteBar');
-  const dateBar = document.getElementById('entryDateBar');
   const dash = document.getElementById('totals21Container');
   const banner = document.getElementById('savedBanner');
   if (dateEl && !dateEl.value) dateEl.value = todayStr();
@@ -1757,8 +1826,11 @@ function renderForm() {
   renderNotices();
   const pickerMode = () => {
     editingEntry = null;
+    wzSite = '';
+    wzPrep = null;
     if (picker) picker.classList.remove('hidden');
-    [formPanel, siteBar, dateBar].forEach(x => x && x.classList.add('hidden'));
+    if (formPanel) formPanel.classList.add('hidden');
+    document.body.classList.remove('wz-lock');
     if (dash) dash.classList.remove('hidden');
     if (banner) banner.classList.remove('hidden');
     renderSitePicker();
@@ -1780,63 +1852,62 @@ function renderForm() {
   if (picker) picker.classList.add('hidden');
   if (dash) dash.classList.add('hidden');
   if (banner) banner.classList.add('hidden');
-  [formPanel, siteBar, dateBar].forEach(x => x && x.classList.remove('hidden'));
+  if (formPanel) formPanel.classList.remove('hidden');
+  document.body.classList.add('wz-lock');
 
   const loc = locs[0];
   const titleEl = document.getElementById('entrySiteTitle');
   if (titleEl) titleEl.textContent = (editingEntry ? 'Editing · ' : '') + formatSiteName(loc);
   formRows = buildRows(getEntries(), histSiteInfo, entryKey);
 
-  let html = editingEntry ? `<div class="notice wait"><div><strong>Editing the collection from ${esc(histDateLabel(editingEntry.date))}.</strong><div style="font-size:12px;margin-top:2px">Figures are recalculated with the rates for that date. Receipts already attached stay.</div></div><div class="nb"><button type="button" class="btn btn-outline btn-sm" onclick="cancelEdit()">Cancel</button></div></div>` : '';
-  html += '<div class="mcards">';
+  // A different site (or a different edit) starts at the first step
+  const wzKey = String(activeEntrySiteId) + '|' + (editingEntry ? editingEntry.id : '');
+  if (wzSite !== wzKey) { wzSite = wzKey; wzIdx = 0; wzPrep = null; }
+
+  // One step per machine, in the order they are listed for the site, then Pool, then receipts, then the summary
+  let html = '';
   for (const cat of loc.categories) {
     const fid = fieldId(loc, cat);
     const pct = Math.round((parseFloat(cat.rate) || 0) * 100);
-    const shares = `Site ${pct}% · Supplier ${100 - pct}%` + (cat.flatFee > 0 ? ` · Fee £${cat.flatFee}` : '');
-    html += `<section class="mcard" aria-label="${esc(cat.name)}">
-      <div class="mcard-head"><h3>${esc(cat.name)}</h3><span class="type-tag">${esc(shares)}</span></div>
-      <label class="field"><div class="fl"><b>Gross takings (£)</b><i class="usual" id="usual_${fid}"></i></div>
+    const shares = `Site ${pct}% · Supplier ${100 - pct}%` + (cat.flatFee > 0 ? ` · Flat fee £${cat.flatFee}` : '');
+    html += `<section class="wz-step hidden" data-kind="machine" data-fid="${fid}" data-name="${esc(cat.name)}" aria-label="${esc(cat.name)}">
+      <div class="wz-title">${esc(cat.name)}</div>
+      <div class="wz-sub">${esc(shares)}</div>
+      <label class="wz-field"><div class="fl"><b>Gross takings (£)</b><i class="usual" id="usual_${fid}"></i></div>
         <input type="number" inputmode="decimal" step="any" min="0" id="gross_${fid}" class="js-next" data-draft enterkeyhint="next" placeholder="0.00" oninput="formInput()" onfocus="this.select()"></label>
       ${cat.hasFloat ? `<div class="float-row">
         <div class="float-info" id="float_${fid}"></div>
         <button type="button" class="float-add" id="floatbtn_${fid}" onclick="showFloatField('${fid}')">+ Add float to recover</button>
-        <label class="field sm float-field hidden" id="floatfield_${fid}"><div class="fl"><b>Float to recover (£)</b></div>
+        <label class="wz-field sm float-field hidden" id="floatfield_${fid}"><div class="fl"><b>Float to recover (£)</b></div>
           <input type="number" inputmode="decimal" step="any" min="0" id="floatreq_${fid}" class="js-next" data-draft enterkeyhint="next" placeholder="0.00" oninput="formInput()" onfocus="this.select()"></label>
       </div>` : ''}
       <div class="calc-chips" id="split_${fid}"></div>
     </section>`;
   }
-
   if (loc.hasPool) {
     const lid = loc.id;
     const poolMode = loc.poolMode || (parseFloat(loc.poolRent) > 0 ? 'rent' : 'fifty');
-    html += `<section class="mcard" aria-label="Pool">
-      <div class="mcard-head"><h3>Pool</h3><span class="type-tag">${esc(poolModeLabel(loc))}</span></div>
+    html += `<section class="wz-step hidden" data-kind="pool" data-fid="pool" data-name="Pool" aria-label="Pool">
+      <div class="wz-title">Pool</div>
+      <div class="wz-sub">${esc(poolModeLabel(loc))}</div>
       ${poolMode === 'rent'
-        ? `<p style="margin:4px 0;font-size:14px">Fixed rent <strong id="pool_${lid}">£${(parseFloat(loc.poolRent) || 0).toFixed(2)}</strong> — added automatically.</p>`
-        : `<label class="field"><span>Pool gross takings (£)</span>
-            <input type="number" inputmode="decimal" step="any" min="0" id="pool_${lid}" class="js-next" data-draft enterkeyhint="done" placeholder="0.00" oninput="formInput()" onfocus="this.select()"></label>`}
+        ? `<div class="sum-month">Fixed rent <strong id="pool_${lid}">£${(parseFloat(loc.poolRent) || 0).toFixed(2)}</strong> — added automatically.</div>`
+        : `<label class="wz-field"><div class="fl"><b>Pool gross takings (£)</b></div>
+            <input type="number" inputmode="decimal" step="any" min="0" id="pool_${lid}" class="js-next" data-draft enterkeyhint="next" placeholder="0.00" oninput="formInput()" onfocus="this.select()"></label>`}
       <div class="calc-chips three" id="pool_split_${lid}"></div>
     </section>`;
   }
-  html += '</div>';
-
-  html += `<div class="receipt-bar">
-    <button type="button" class="btn btn-outline" style="min-height:44px" onclick="openReceiptPicker('${jsAttr(loc.id)}')">📷 Add receipt photo</button>
-    <span class="receipt-count" id="receiptCount_${loc.id}"></span>
-    <div class="receipt-thumbs" id="receiptThumbs_${loc.id}"></div>
-  </div>`;
-
-  html += `<details class="dash" style="padding:10px 14px"><summary style="cursor:pointer;min-height:36px;display:flex;align-items:center;font-weight:600">Totals breakdown</summary>
-    <div class="table-scroll" style="box-shadow:none"><table class="tbl"><thead>
-      <tr><th>Location</th><th class="num">Net</th><th class="num">MGD</th><th class="num">Supplier</th><th class="num">Site</th></tr>
-    </thead><tbody id="gtBody"></tbody>
-    <tfoot><tr class="total"><td>TOTAL</td><td class="ro" id="g_net">0.00</td><td class="ro" id="g_mgd">0.00</td><td class="ro" id="g_ss">0.00</td><td class="ro" id="g_cl">0.00</td></tr></tfoot></table></div></details>`;
-
-  html += `<div class="entry-bar" id="entryBar">
-    <div class="eb-totals"><div><span class="eb-lbl">Net</span><strong id="eb_net">£0.00</strong></div><div><span class="eb-lbl">Site share</span><strong id="eb_cl">£0.00</strong></div></div>
-    <button type="button" class="btn btn-primary eb-submit" id="submitBtn" onclick="submitEntry()" aria-label="Review and submit" disabled>Review →</button>
-  </div>`;
+  html += `<section class="wz-step hidden" data-kind="photos" data-fid="photos" data-name="Receipts" aria-label="Receipts">
+      <div class="wz-title">Receipt photos</div>
+      <div class="wz-sub">Add a photo of the receipt or the machine reading. This is optional — tap Review to skip.</div>
+      <div class="wz-photo-actions">
+        <button type="button" class="btn btn-primary wz-bigbtn" onclick="openReceiptPicker('${jsAttr(loc.id)}')">📷 Take a photo</button>
+        <button type="button" class="btn btn-outline wz-bigbtn" onclick="openReceiptLibrary('${jsAttr(loc.id)}')">🖼 Choose from my photos</button>
+      </div>
+      <div class="receipt-count" id="receiptCount_${loc.id}" style="margin-bottom:8px"></div>
+      <div class="receipt-thumbs" id="receiptThumbs_${loc.id}"></div>
+    </section>`;
+  html += '<section class="wz-step hidden" data-kind="summary" data-fid="summary" id="wzSummary" aria-label="Summary"></section>';
 
   if (container) container.innerHTML = html;
   const restored = editingEntry ? fillFormFromEntry(editingEntry, loc) : restoreDraft();
@@ -1844,8 +1915,79 @@ function renderForm() {
   syncDateChips();
   updateFormCalcs();
   renderReceipts(loc.id);
+  // a re-render while the summary was open (e.g. a background send) must not show stale figures
+  if (wzStepsEls()[wzIdx] && wzStepsEls()[wzIdx].dataset.kind === 'summary') { wzIdx = Math.max(0, wzIdx - 1); wzPrep = null; }
+  wzShow(wzIdx, false);
   if (restored && !editingEntry) showMsg('submitMsg', 'Restored your unsent figures', 'success');
 }
+
+// ===== guided flow =====
+let wzIdx = 0;      // current step
+let wzSite = '';    // which site/edit the steps were built for
+let wzPrep = null;  // the checked collection shown on the summary step
+
+function wzStepsEls() { return [...document.querySelectorAll('#formContainer .wz-step')]; }
+function wzKind() { const e = wzStepsEls()[wzIdx]; return e ? e.dataset.kind : ''; }
+
+function wzShow(i, focus) {
+  const els = wzStepsEls();
+  if (!els.length) return;
+  i = Math.max(0, Math.min(els.length - 1, i));
+  wzIdx = i;
+  els.forEach((e, k) => e.classList.toggle('hidden', k !== i));
+  const dots = document.getElementById('wzDots');
+  if (dots) dots.innerHTML = els.map((_, k) => `<i class="${k < i ? 'done' : k === i ? 'on' : ''}"></i>`).join('');
+  const prog = document.getElementById('wzProg');
+  if (prog) prog.textContent = 'Step ' + (i + 1) + ' of ' + els.length + ' · ' + (els[i].dataset.kind === 'summary' ? 'Check & save' : els[i].dataset.name) + (editingEntry ? ' · editing a saved collection' : '');
+  const db = document.getElementById('entryDateBar');
+  if (db) db.classList.toggle('hidden', i !== 0);
+  const body = document.getElementById('wzBody');
+  if (body) body.scrollTop = 0;
+  wzUpdateButtons();
+  if (focus !== false) wzFocusInput();
+}
+
+function wzFocusInput() {
+  const el = wzStepsEls()[wzIdx];
+  const inp = el && el.querySelector('input.js-next');
+  if (inp && inp.offsetParent !== null) { inp.focus(); if (inp.select) inp.select(); }
+}
+
+function wzUpdateButtons() {
+  const els = wzStepsEls();
+  const el = els[wzIdx];
+  const back = document.getElementById('wzBack');
+  const next = document.getElementById('wzNext');
+  if (!el || !back || !next) return;
+  const kind = el.dataset.kind;
+  back.textContent = wzIdx === 0 ? 'Cancel' : '← Back';
+  if (kind === 'photos') next.textContent = 'Review →';
+  else if (kind === 'summary') next.textContent = editingEntry ? 'Save changes' : (wzPrep && wzPrep.offline ? 'Save on this phone' : 'Save collection');
+  else { const inp = el.querySelector('input.js-next'); next.textContent = inp && inp.value === '' ? 'Skip →' : 'Next →'; }
+}
+
+function wzNext() {
+  if (submitting) return;
+  const kind = wzKind();
+  if (kind === 'summary') submitEntry();
+  else if (kind === 'photos') reviewEntry();
+  else wzShow(wzIdx + 1);
+}
+function wzBack() { if (wzIdx === 0) wzClose(); else wzShow(wzIdx - 1); }
+/** Close the guided flow. Typed figures are kept as a draft, so nothing is lost. */
+function wzClose() { if (submitting) return; backToSitePicker(); }
+function wzGo(fid) { const k = wzStepsEls().findIndex(e => e.dataset.fid === fid); if (k >= 0) wzShow(k); }
+
+// Enter on a figure: next field in this step, otherwise next step
+document.getElementById('formContainer').addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || !e.target.classList || !e.target.classList.contains('js-next')) return;
+  e.preventDefault();
+  const step = e.target.closest('.wz-step');
+  const all = [...step.querySelectorAll('.js-next')].filter(el => el.offsetParent !== null);
+  const next = all[all.indexOf(e.target) + 1];
+  if (next) next.focus(); else wzNext();
+});
+
 
 /** Float entry is tucked behind a button until it is needed (or already holds a value). */
 function showFloatField(fid) {
@@ -1959,10 +2101,8 @@ function updateFormCalcs() {
   if (gb) gb.innerHTML = gtHtml;
   const setg = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = round(v).toFixed(2); };
   setg('g_net', gNet); setg('g_mgd', gMgd); setg('g_ss', gSs); setg('g_cl', gCl);
-  const eb = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = gbp(round(v)); };
-  eb('eb_net', gNet); eb('eb_cl', gCl);
-  const btn = document.getElementById('submitBtn');
-  if (btn) btn.disabled = !anyAmount;
+  const run = document.getElementById('wz_run');
+  if (run) run.textContent = gbp(round(gNet));
 }
 
 // ===== SUBMIT =====
@@ -2043,67 +2183,6 @@ function updateConfirmReceipts() {
   el.innerHTML = html;
 }
 
-function showSubmitConfirm(entry, opts) {
-  opts = opts || {};
-  return new Promise((resolve) => {
-    const ov = document.getElementById('confirmOverlay');
-    const meta = document.getElementById('confirmMeta');
-    const monthEl = document.getElementById('confirmMonth');
-    const breakdown = document.getElementById('confirmBreakdown');
-    const totals = document.getElementById('confirmTotals');
-    const okBtn = document.getElementById('confirmOkBtn');
-    const cancelBtn = document.getElementById('confirmCancelBtn');
-
-    const bKey = businessMonthKey(entry.date);
-    confirmEntry = entry;
-    const h3 = ov.querySelector('h3');
-    if (h3) h3.textContent = opts.editing ? 'Check & save changes' : 'Check & save';
-    okBtn.textContent = opts.editing ? 'Save changes' : (opts.offline ? 'Save on this phone' : 'Save collection');
-    updateConfirmReceipts();
-
-    const siteNames = [...new Set((entry.locations || []).map(l => l.name))].join(', ');
-    if (meta) meta.innerHTML = '<strong>' + esc(siteNames) + '</strong> · ' + esc(histDateLabel(entry.date));
-    if (monthEl) monthEl.innerHTML = 'Counts toward <strong>' + esc(monthLong(bKey)) + '</strong> (' + esc(monthRangeLabel(bKey)) + ').' + (opts.offline ? '<br><strong>' + (opts.slow ? 'The sheet is slow to answer.' : 'No signal.') + '</strong> It will be kept on this phone and sent automatically. Float is worked out from the data saved here; you may be asked to recheck it afterwards.' : '');
-
-    let rows = '', warns = '';
-    for (const loc of entry.locations || []) {
-      const sk = histSiteInfo({ id: loc.id, name: loc.name }).key;
-      for (const cat of loc.categories || []) {
-        const g = cat.gross || 0, f = cat.floatTaken || 0, n = cat.net || 0;
-        if (!g && !f && !n) continue;
-        rows += `<div class="cf-row"><span>${esc(cat.name)}<small>Gross ${gbp(g)}${f ? ' · float ' + gbp(f) : ''}</small></span><b>Net ${gbp(n)}<small style="text-align:right">Site ${gbp(cat.cashLeft || 0)}</small></b></div>`;
-        const usual = usualGross(formRows, sk, cat.name, entry.date);
-        const off = grossLooksOff(g, usual);
-        if (off) warns += `<div class="cf-warn">⚠ ${esc(cat.name)}: ${gbp(g)} looks ${off === 'high' ? 'much higher' : 'much lower'} than usual (about ${gbp(usual)}). Check before saving.</div>`;
-      }
-      if (loc.poolGross) {
-        rows += `<div class="cf-row"><span>Pool<small>Gross ${gbp(loc.poolGross)}</small></span><b>Site ${gbp(loc.poolCL || 0)}</b></div>`;
-      }
-    }
-    if (!rows) rows = '<p style="text-align:center;color:#888">No amounts entered</p>';
-    if (breakdown) breakdown.innerHTML = '<div class="cf-list">' + rows + '</div>' + warns;
-    if (totals) {
-      totals.innerHTML = `<div class="cf-tiles">
-        <div class="cf-tile"><b>${gbp(entry.grandTotal || 0)}</b><span>Net</span></div>
-        <div class="cf-tile"><b>${gbp(entry.grandCL || 0)}</b><span>Site share</span></div>
-        <div class="cf-tile"><b>${gbp(entry.grandSS || 0)}</b><span>Supplier</span></div></div>` +
-        ((entry.grandFloat || 0) > 0 ? `<div style="text-align:center;font-size:12px;color:#666;margin-top:-6px">Float taken ${gbp(entry.grandFloat)}</div>` : '');
-    }
-
-    function cleanup(result) {
-      confirmEntry = null;
-      ov.classList.remove('active');
-      okBtn.onclick = null;
-      cancelBtn.onclick = null;
-      resolve(result);
-    }
-    okBtn.onclick = () => cleanup(true);
-    cancelBtn.onclick = () => cleanup(false);
-    ov.onclick = (e) => { if (e.target === ov) cleanup(false); };
-    ov.classList.add('active');
-  });
-}
-
 /** loadEntries() but never makes the user wait longer than `ms` (the refresh keeps going in the background). */
 function refreshWithin(ms) {
   return new Promise(resolve => {
@@ -2115,31 +2194,101 @@ function refreshWithin(ms) {
 }
 
 let submitting = false;
-/** Review & submit. Gives instant feedback, ignores double-taps, and never fails silently. */
-async function submitEntry() {
+
+/** From the photos step: check the collection and show the summary. Instant feedback, ignores double-taps, never fails silently. */
+async function reviewEntry() {
   if (submitting) return;
   submitting = true;
-  const btn = document.getElementById('submitBtn');
-  if (btn) { btn.disabled = true; btn.textContent = 'Checking…'; }
+  const next = document.getElementById('wzNext');
+  if (next) { next.disabled = true; next.textContent = 'Checking…'; }
   try {
-    await submitEntryInner();
+    const prep = await wzPrepare();
+    if (!prep) { wzShow(wzIdx, false); return; }
+    wzPrep = prep;
+    wzRenderSummary(prep);
+    wzShow(wzStepsEls().length - 1, false);
   } catch (e) {
     console.error(e);
     hideLoading();
-    showAppAlert('Something went wrong', 'The review could not open (' + String((e && e.message) || e) + '). Your figures are still on screen. Please try again.');
+    showAppAlert('Something went wrong', 'The summary could not open (' + String((e && e.message) || e) + '). Your figures are still on screen. Please try again.');
   } finally {
     submitting = false;
     hideLoading();
-    const b2 = document.getElementById('submitBtn');
-    if (b2) { b2.textContent = 'Review →'; updateFormCalcs(); }
+    if (next) next.disabled = false;
+    wzUpdateButtons();
   }
 }
 
-async function submitEntryInner() {
+/** Save from the summary step. */
+async function submitEntry() {
+  if (submitting) return;
+  if (!wzPrep) { reviewEntry(); return; }
+  submitting = true;
+  const next = document.getElementById('wzNext');
+  if (next) { next.disabled = true; next.textContent = 'Saving…'; }
+  try {
+    await wzCommit(wzPrep);
+  } catch (e) {
+    console.error(e);
+    hideLoading();
+    showAppAlert('Something went wrong', 'The collection could not be saved (' + String((e && e.message) || e) + '). Your figures are still on screen. Please try again.');
+  } finally {
+    submitting = false;
+    hideLoading();
+    const n2 = document.getElementById('wzNext');
+    if (n2) n2.disabled = false;
+    wzUpdateButtons();
+  }
+}
+
+/** The clean summary shown before saving. */
+function wzRenderSummary(prep) {
+  const { entry, offline, slow, editing } = prep;
+  const el = document.getElementById('wzSummary');
+  if (!el) return;
+  const loc0 = (entry.locations || [])[0] || {};
+  const cfgLoc = getActiveEntryLocations(entry.date)[0] || {};
+  const sk = histSiteInfo({ id: loc0.id, name: loc0.name }).key;
+  const bKey = businessMonthKey(entry.date);
+  let rows = '', warns = '';
+  for (const cat of loc0.categories || []) {
+    const g = cat.gross || 0, f = cat.floatTaken || 0, n = cat.net || 0;
+    if (!g && !f && !n) continue;
+    const cc = (cfgLoc.categories || []).find(c => (c.id && c.id === cat.id) || c.name === cat.name);
+    const fid = cc ? fieldId(cfgLoc, cc) : '';
+    rows += `<div class="sum-row"><div><b>${esc(cat.name)}</b><small>Gross ${gbp(g)}${f ? ' · float ' + gbp(f) : ''}</small></div>
+      <div class="sum-vals"><b>Net ${gbp(n)}</b>Site ${gbp(cat.cashLeft || 0)} · Supplier ${gbp(cat.supplierShare || 0)}</div>
+      <button type="button" class="sum-edit" onclick="wzGo('${jsAttr(fid)}')">Edit</button></div>`;
+    const usual = usualGross(formRows, sk, cat.name, entry.date);
+    const off = grossLooksOff(g, usual);
+    if (off) warns += `<div class="cf-warn">⚠ ${esc(cat.name)}: ${gbp(g)} looks ${off === 'high' ? 'much higher' : 'much lower'} than usual (about ${gbp(usual)}). Tap Edit to check it.</div>`;
+  }
+  if (loc0.poolGross) {
+    rows += `<div class="sum-row"><div><b>Pool</b><small>Gross ${gbp(loc0.poolGross)}</small></div>
+      <div class="sum-vals"><b>Net ${gbp(loc0.poolGross)}</b>Site ${gbp(loc0.poolCL || 0)} · Supplier ${gbp(loc0.poolSS || 0)}</div>
+      <button type="button" class="sum-edit" onclick="wzGo('pool')">Edit</button></div>`;
+  }
+  const photoCount = ((pendingPhotos[String(loc0.id)] || []).length) + ((loc0.photos || []).length && editing ? loc0.photos.length : 0);
+  el.innerHTML = `<div class="wz-title">${editing ? 'Check changes' : 'Check & save'}</div>
+    <div class="sum-meta"><strong>${esc(loc0.name || '')}</strong> · ${esc(histDateLabel(entry.date))} <button type="button" class="sum-edit" style="margin-left:6px" onclick="wzGo('${jsAttr(wzStepsEls()[0].dataset.fid)}')">Change date</button></div>
+    <div class="sum-month">Counts toward <strong>${esc(monthLong(bKey))}</strong> (${esc(monthRangeLabel(bKey))}).${offline ? '<br><strong>' + (slow ? 'The sheet is slow to answer.' : 'No signal.') + '</strong> It will be saved on this phone and sent automatically. Float is worked out from the data saved here; you may be asked to recheck it afterwards.' : ''}</div>
+    ${rows || '<p style="text-align:center;color:#888">No amounts entered</p>'}
+    <div class="sum-tiles">
+      <div class="sum-tile"><b>${gbp(entry.grandTotal || 0)}</b><span>Net</span></div>
+      <div class="sum-tile"><b>${gbp(entry.grandCL || 0)}</b><span>Site share</span></div>
+      <div class="sum-tile"><b>${gbp(entry.grandSS || 0)}</b><span>Supplier</span></div>
+    </div>
+    <div class="sum-line">MGD ${gbp(entry.grandMGD || 0)}${(entry.grandFloat || 0) > 0 ? ' · Float taken ' + gbp(entry.grandFloat) : ''}</div>
+    <div class="sum-line">${photoCount ? '📷 ' + photoCount + ' receipt photo' + (photoCount === 1 ? '' : 's') : 'No receipt photo'} <button type="button" class="sum-edit" style="margin-left:6px" onclick="wzGo('photos')">${photoCount ? 'View' : 'Add'}</button></div>
+    ${warns}`;
+}
+
+/** Refresh (briefly), build the collection from the form and check it. Returns null if it cannot go ahead. */
+async function wzPrepare() {
   const date = document.getElementById('entryDate').value;
-  if (!date) { showAppAlert('Pick a date', 'Choose the collection date first.'); return; }
-  if (!activeEntrySiteId) { showAppAlert('Choose a site', 'Pick a site before reviewing.'); return; }
-  if (!config.locations.length) { showAppAlert('No sites yet', 'Add a site in Settings first.'); return; }
+  if (!date) { showAppAlert('Pick a date', 'Choose the collection date first.'); return null; }
+  if (!activeEntrySiteId) { showAppAlert('Choose a site', 'Pick a site before reviewing.'); return null; }
+  if (!config.locations.length) { showAppAlert('No sites yet', 'Add a site in Settings first.'); return null; }
   const editing = !!editingEntry;
 
   // Refresh first so float carry-forward uses the latest sheet data. Give it a few seconds only: if the sheet is
@@ -2149,14 +2298,14 @@ async function submitEntryInner() {
   const fresh = await refreshWithin(6000);
   hideLoading();
   if (!fresh.ok) {
-    if (fresh.needLogin) return;
-    if (editing) { showAppAlert('Editing needs a connection', 'The sheet could not be reached quickly enough. Try again with a better signal.'); return; }
-    if (!hasLocalData()) { showAppAlert('Could not load your data', 'Nothing was submitted. ' + (fresh.error || 'Check your signal and try again.')); return; }
+    if (fresh.needLogin) return null;
+    if (editing) { showAppAlert('Editing needs a connection', 'The sheet could not be reached quickly enough. Try again with a better signal.'); return null; }
+    if (!hasLocalData()) { showAppAlert('Could not load your data', 'Nothing was submitted. ' + (fresh.error || 'Check your signal and try again.')); return null; }
     offline = true; slow = !!fresh.timedOut;
   }
 
   const entry = buildEntryFromForm();
-  if (!entry) { showAppAlert('Could not build the collection', 'Check the date and amounts and try again.'); return; }
+  if (!entry) { showAppAlert('Could not build the collection', 'Check the date and amounts and try again.'); return null; }
   if (editing) {
     entry.id = editingEntry.id;
     entry.timestamp = editingEntry.timestamp;
@@ -2164,18 +2313,21 @@ async function submitEntryInner() {
     (entry.locations || []).forEach(l => { if ((oldLoc.photos || []).length) l.photos = oldLoc.photos.slice(); });
   }
 
-  const hasAny = (entry.grandTotal || 0) > 0 || (entry.grandFloat || 0) > 0 ||
-    entry.locations.some(l => (l.categories || []).some(c => (c.gross || 0) > 0 || (c.floatRequired || 0) > 0) || (l.poolGross || 0) > 0);
+  // Something must actually have been typed. A fixed pool rent is added automatically, so it does not count.
+  const hasAny = entry.locations.some(l => (l.categories || []).some(c => (c.gross || 0) > 0 || (c.floatRequired || 0) > 0) ||
+    (l.poolMode !== 'rent' && (l.poolGross || 0) > 0));
   if (!hasAny) {
-    showAppAlert('Enter an amount', 'Type at least one amount before reviewing.');
-    return;
+    showAppAlert('Enter an amount', 'Type at least one amount for a machine before reviewing.');
+    wzShow(0);
+    return null;
   }
+  return { entry, offline, slow, editing };
+}
 
-  const confirmed = await showSubmitConfirm(entry, { offline, editing, slow });
-  if (!confirmed) {
-    showMsg('submitMsg', 'Cancelled', 'error');
-    return;
-  }
+/** Save the checked collection (or keep it on the phone and send it when there is signal). */
+async function wzCommit(prep) {
+  const { entry, offline, editing } = prep;
+  const date = entry.date;
 
   showLoading(offline ? 'Saving on this phone…' : 'Saving…');
   // Receipts: reuse the ones already uploaded; upload the rest now; anything that still fails travels with the queue
@@ -2285,6 +2437,8 @@ async function deleteReceiptsOnDrive(entry) {
 function resetForm() {
   // Clear typed values for this site/date (including the saved draft and any receipts already uploaded for it)
   clearDraft();
+  wzIdx = 0;
+  wzPrep = null;
   if (!editingEntry) {
     const key = String(activeEntrySiteId);
     (pendingPhotos[key] || []).forEach(p => { if (p.ref) deleteUploadedPhoto(p.ref); });
@@ -4311,16 +4465,7 @@ document.querySelectorAll('#entryDateBar .chip').forEach(b => {
   b.addEventListener('click', () => setEntryDate(parseInt(b.getAttribute('data-offset'), 10)));
 });
 
-// Enter on a figure jumps to the next field (last one -> the submit button)
-document.getElementById('formContainer').addEventListener('keydown', (e) => {
-  if (e.key !== 'Enter' || !e.target.classList || !e.target.classList.contains('js-next')) return;
-  e.preventDefault();
-  const all = [...document.querySelectorAll('#formContainer .js-next')].filter(el => el.offsetParent !== null);
-  const i = all.indexOf(e.target);
-  const next = all[i + 1];
-  if (next) next.focus();
-  else { e.target.blur(); const b = document.getElementById('submitBtn'); if (b && !b.disabled) b.focus(); }
-});
+
 
 document.getElementById('sec-sites').addEventListener('click', (e) => {
   const b = e.target.closest('[data-act]');
@@ -4342,6 +4487,8 @@ document.getElementById('settingsFileInput').addEventListener('change', (e) => {
   e.target.value = '';
   importSettingsFile(f);
 });
+
+document.getElementById('receiptLibInput').addEventListener('change', (e) => { handleReceiptFiles(e.target.files); });
 
 document.getElementById('receiptFileInput').addEventListener('change', (e) => {
   handleReceiptFiles(e.target.files);
