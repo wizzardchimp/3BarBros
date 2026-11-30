@@ -229,6 +229,22 @@ html.big .site-card{padding:18px}
 .sd-table td:first-child,.sd-table th:first-child{padding-left:6px}
 .sd-table td:last-child,.sd-table th:last-child{padding-right:6px}
 .sd-table th{font-size:10px}
+.sm-head .sd-btn{background:#fff;color:#1a1a2e;border-color:#c9ccd6}html.dark .sm-head .sd-btn{filter:none}
+.sm-month{border:1px solid #e3e6ec;border-radius:12px;margin:0 0 10px;overflow:hidden;background:#fff}
+.sm-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:#f4f5f8;padding:10px 12px}
+.sm-head strong{display:block;font-size:15px}.sm-head span{font-size:12px;color:#666}
+.sm-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px 12px 4px}
+.sm-tiles div{background:#f4f5f8;border-radius:8px;padding:8px 6px;text-align:center}.sm-tiles .s{background:#fff4d6}.sm-tiles .u{background:#e8eaf3}
+.sm-tiles small{display:block;font-size:11px;color:#666;font-weight:600;text-transform:uppercase;letter-spacing:.03em}.sm-tiles b{font-size:15px}
+.sm-extra{font-size:12px;color:#666;padding:2px 12px}
+.sm-mach{margin:6px 0 0}.sm-mach th{background:none;border-bottom:1px solid #e3e6ec}
+.sm-cols{padding:4px 12px 8px}
+.sm-col{border-top:1px solid #eee;padding:8px 0;font-size:13px}.sm-col:first-child{border-top:0}
+.sm-col.one,.sm-col summary{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;cursor:default}.sm-col summary{cursor:pointer}
+.sm-col span{color:#555;font-size:12px}
+.sm-col summary::before{content:'▸';margin-right:6px;color:#888}.sm-col[open] summary::before{content:'▾'}
+.sm-col summary{list-style:none}.sm-col summary::-webkit-details-marker{display:none}.sm-col summary strong{flex:1}
+.sm-line{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:4px 0 0 10px;color:#444}.sm-line span:first-child{flex:1;font-weight:600}
 .sd-table tr.sd-month td{background:#1a1a2e;color:#fff;font-size:12px;padding:8px 6px}
 .sd-table tr.sd-month td span{font-weight:400;opacity:.8;margin-left:6px}
 .sd-table tr.sd-date td{background:#f4f5f8;padding:6px}
@@ -3051,39 +3067,48 @@ function sparkHtml(allRows, siteKey, cat) {
 function siteBreakdownHtml(rows, allRows) {
   if (!rows.length) return '<p class="hint" style="margin:0">No collections for these filters.</p>';
   const nowKey = businessMonthKey(todayStr());
-  const money = (r) => `<td class="ro c-xs">${gbp(r.gross)}</td><td class="ro c-opt">${gbp(r.floatTaken)}</td><td class="ro">${gbp(r.net)}</td><td class="ro c-opt">${gbp(r.mgd)}</td><td class="ro">${gbp(r.ss)}</td><td class="ro">${gbp(r.cl)}</td>`;
-  const byMachine = (a, b) => typeSort(machineType(a.cat), machineType(b.cat)) || String(a.cat).localeCompare(String(b.cat));
-  let body = '';
+  const siteKey = rows[0].siteKey;
+  const byMachine = (a, b) => typeSort(machineType(a.key), machineType(b.key)) || String(a.label).localeCompare(String(b.label));
+  const tiles = (t) => `<div class="sm-tiles"><div><small>Net</small><b>${gbp(t.net)}</b></div><div class="s"><small>Site</small><b>${gbp(t.cl)}</b></div><div class="u"><small>Supplier</small><b>${gbp(t.ss)}</b></div></div>`
+    + ((t.floatTaken > 0 || t.mgd > 0) ? `<div class="sm-extra">${t.floatTaken > 0 ? 'Float taken ' + gbp(t.floatTaken) : ''}${t.floatTaken > 0 && t.mgd > 0 ? ' · ' : ''}${t.mgd > 0 ? 'MGD ' + gbp(t.mgd) : ''}</div>` : '');
+  const machTable = (rs) => {
+    const eq = groupRows(rs, 'cat', 'cat').sort(byMachine);
+    if (eq.length < 2 && !sparkHtml(allRows || rows, siteKey, eq[0] ? eq[0].label : '')) return '';
+    return `<table class="tbl sd-table sm-mach"><thead><tr><th>Machine</th><th class="num">Net</th><th class="num">Supplier</th><th class="num">Site</th></tr></thead><tbody>${eq.map(g => `<tr><td>${esc(g.label)}${sparkHtml(allRows || rows, siteKey, g.label)}</td><td class="ro">${gbp(g.net)}</td><td class="ro">${gbp(g.ss)}</td><td class="ro">${gbp(g.cl)}</td></tr>`).join('')}</tbody></table>`;
+  };
   const months = groupRows(rows, 'bm', 'bm').sort((a, b) => b.key.localeCompare(a.key));
+  let out = '';
   months.forEach(m => {
     const mrows = rows.filter(r => r.bm === m.key);
-    body += `<tr class="sd-month"><td colspan="7"><div class="sd-bandrow"><span><strong>${esc(monthLong(m.key))}</strong> <span>${esc(monthRangeLabel(m.key))}${m.key === nowKey ? ' · in progress' : ''}</span></span>
-      <span class="sd-actions"><button type="button" class="sd-btn" data-st="print" data-site="${esc(rows[0].siteKey)}" data-month="${esc(m.key)}">Print / PDF</button><button type="button" class="sd-btn" data-st="share" data-site="${esc(rows[0].siteKey)}" data-month="${esc(m.key)}">Share</button></span></div></td></tr>`;
-    const cols = {};
-    const order = [];
+    const cols = {}, order = [];
     mrows.forEach(r => {
       const k = r.entryKey + '|' + r.siteKey;
       if (!cols[k]) { cols[k] = { entry: r.entry, siteKey: r.siteKey, date: r.date, rows: [] }; order.push(k); }
       cols[k].rows.push(r);
     });
-    order.map(k => cols[k]).sort((a, b) => b.date.localeCompare(a.date) || String(b.entry.timestamp || '').localeCompare(String(a.entry.timestamp || ''))).forEach(col => {
+    const list = order.map(k => cols[k]).sort((a, b) => b.date.localeCompare(a.date) || String(b.entry.timestamp || '').localeCompare(String(a.entry.timestamp || '')));
+    const mt = sumRows(mrows);
+    const colHtml = list.map(col => {
       const ct = sumRows(col.rows);
       const loc = (col.entry.locations || []).find(l => histSiteInfo(l).key === col.siteKey) || {};
       const photos = (loc.photos || []).map((p, i) => `<a href="https://drive.google.com/file/d/${esc(p.fileId || '')}/view" target="_blank" rel="noopener">${i + 1}</a>`).join(', ');
-      body += `<tr class="sd-date"><td colspan="7"><div class="sd-rowhead"><strong>${esc(histDateLabel(col.date))}</strong><span>Net ${gbp(ct.net)} · Site ${gbp(ct.cl)}${photos ? ' · 📷 ' + photos : ''}</span></div></td></tr>`;
-      col.rows.slice().sort(byMachine).forEach(r => { body += `<tr><td>${esc(r.cat)}</td>${money(r)}</tr>`; });
-    });
-    const mt = sumRows(mrows);
-    body += `<tr class="total"><td>${esc(monthLong(m.key).split(' ')[0])} total</td>${money({ gross: mt.gross, floatTaken: mt.floatTaken, net: mt.net, mgd: mt.mgd, ss: mt.ss, cl: mt.cl })}</tr>`;
+      const head = `<strong>${esc(histDateLabel(col.date))}</strong><span>Net ${gbp(ct.net)} · Site ${gbp(ct.cl)}${photos ? ' · 📷 ' + photos : ''}</span>`;
+      if (list.length === 1) return `<div class="sm-col one">${head}</div>`;
+      const lines = col.rows.map(r => ({ key: r.cat, label: r.cat, r })).sort(byMachine).map(x => `<div class="sm-line"><span>${esc(x.label)}</span><span>Net ${gbp(x.r.net)}</span><span>Site ${gbp(x.r.cl)}</span></div>`).join('');
+      return `<details class="sm-col"><summary>${head}</summary>${lines}</details>`;
+    }).join('');
+    out += `<section class="sm-month">
+      <div class="sm-head"><div><strong>${esc(monthLong(m.key))}</strong><span>${esc(monthRangeLabel(m.key))}${m.key === nowKey ? ' · in progress' : ''} · ${list.length} collection${list.length === 1 ? '' : 's'}</span></div>
+        <span class="sd-actions"><button type="button" class="sd-btn" data-st="print" data-site="${esc(siteKey)}" data-month="${esc(m.key)}">Print / PDF</button><button type="button" class="sd-btn" data-st="share" data-site="${esc(siteKey)}" data-month="${esc(m.key)}">Share</button></span></div>
+      ${tiles(mt)}${machTable(mrows)}
+      <div class="sm-cols">${colHtml}</div>
+    </section>`;
   });
-  const equip = groupRows(rows, 'cat', 'cat').sort((a, b) => typeSort(machineType(a.key), machineType(b.key)) || String(a.label).localeCompare(String(b.label)));
-  body += `<tr class="sd-month"><td colspan="7"><strong>Totals by machine</strong></td></tr>`;
-  equip.forEach(g => { body += `<tr><td>${esc(g.label)}${sparkHtml(allRows || rows, rows[0].siteKey, g.label)}</td>${money({ gross: g.gross, floatTaken: g.floatTaken, net: g.net, mgd: g.mgd, ss: g.ss, cl: g.cl })}</tr>`; });
-  const t = sumRows(rows);
-  body += `<tr class="total grand"><td>All machines</td>${money({ gross: t.gross, floatTaken: t.floatTaken, net: t.net, mgd: t.mgd, ss: t.ss, cl: t.cl })}</tr>`;
-  return `<div class="table-scroll" style="box-shadow:none;margin:0"><table class="tbl sd-table"><thead><tr>
-      <th>Machine</th><th class="num c-xs">Gross</th><th class="num c-opt">Float</th><th class="num">Net</th><th class="num c-opt">MGD</th><th class="num">Supplier</th><th class="num">Site</th>
-    </tr></thead><tbody>${body}</tbody></table></div>`;
+  if (months.length > 1) {
+    const t = sumRows(rows);
+    out += `<section class="sm-month sm-all"><div class="sm-head"><div><strong>All ${months.length} months</strong><span>combined</span></div></div>${tiles(t)}${machTable(rows)}</section>`;
+  }
+  return out;
 }
 
 function sumRenderSites(c) {
