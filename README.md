@@ -58,6 +58,7 @@ Server-side safeguards: writes are serialised with a script lock; submits are id
 - **Site cards** show when each site was last collected (⏰ after its own overdue limit, red a week later), its 21-day net with a share bar and trend, and any float still to recover.
 - **Guided collection:** tap a site and a full-screen pop-up opens, one step per machine in the order the site lists them (Reels, Digital, … then Pool if the site has one). Each step has a clear title and a big number field that opens the phone's number pad straight away, with live Net / Site share / Supplier share and MGD/float shown under it, and the machine's usual amount (a ⚠ check appears if a figure is far from usual). **Next →** (or Enter on the keypad) moves on; **Skip →** when a machine is blank; **Back** returns. ✕ closes and keeps your figures. A **Receipts** step offers *Take photo* or *Choose from library*. Finally a clean **summary** (every machine with its figures and an Edit button, totals, month, receipts, warnings) before **Save collection**.
 - **Date chips** (Today / Yesterday / pick) show which business month it counts toward and warn for future or long back-dated entries.
+- **After saving:** a *Saved* banner with **Undo** and **Next: <site>**, and the dashboard updates immediately.
 - **Unsent figures are kept** on the phone (per site and date) if the signal drops or the tab closes, and restored when you come back.
 
 ## Works without signal, and installs like an app
