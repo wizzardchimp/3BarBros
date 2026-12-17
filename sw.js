@@ -2,16 +2,19 @@
  * Network-first for this site's own files (so a new release is picked up straight away) with the cached copy
  * as the fallback. It never touches requests to other sites, so the Google Sheet API is always live.
  * Keep VERSION equal to LOGIC_VERSION in logic.js (tests/version.test.js checks this). */
-const VERSION = '2026-11-27.1';
-const CACHE = '3bb-' + VERSION;
+const VERSION = '2026-12-17.1';
+const CACHE_PREFIX = '3bb-';
+const CACHE = CACHE_PREFIX + VERSION;
 const SHELL = ['./', 'index.html', 'logic.js?v=' + VERSION, 'manifest.webmanifest', 'bump.png', 'icon-192.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => Promise.all(SHELL.map((u) => c.add(new Request(u, { cache: 'reload' })).catch(() => {})))).then(() => self.skipWaiting()));
 });
 
+// Only ever delete this app's own old caches (3bb-*): every app on wizzardchimp.github.io shares one Cache Storage,
+// so deleting "every cache that is not mine" would wipe the offline shell of the other apps.
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k.indexOf(CACHE_PREFIX) === 0 && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 function withTimeout(p, ms) {

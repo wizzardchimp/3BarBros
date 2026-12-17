@@ -4,7 +4,7 @@
 
   // Bump together with the ?v= on the <script src> in index.html and REQUIRED_LOGIC_VERSION there
   // (tests/version.test.js fails if they drift). Prevents a stale cached logic.js breaking the pages.
-  var LOGIC_VERSION = '2026-11-27.1';
+  var LOGIC_VERSION = '2026-12-17.1';
 
   var MGD_RATE = 0.2;              // default / fallback MGD when no dated schedule exists
   var BUSINESS_MONTH_CUTOFF_DAY = 5; // collections on the 1st–5th belong to the PREVIOUS month
